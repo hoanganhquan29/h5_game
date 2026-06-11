@@ -109,20 +109,53 @@ class Game {
 
         // TODO: Spawn falling objects and obstacles.
         // Hint: call this.spawnItems(secondsPassed).
+        this.spawnItems(secondsPassed);
+
 
         // TODO: Update falling objects and obstacles.
         // Hint: loop over this.fallingObjects and this.obstacles.
+        for(let i=0;i<this.fallingObjects.length;i++){
+            this.fallingObjects[i].update(secondsPassed);
+        
+        }
+        for(let i=0;i<this.obstacles.length;i++){
+            this.obstacles[i].update(secondsPassed);
 
+        }
         // TODO: Check if catcher touches a falling object.
         // If yes, increase score and remove that object.
+        for(let i=0; i< this.fallingObjects.length;i++){
+            let obj = this.fallingObjects[i];
+            if(this.catcher.isTouching(obj)){
+                this.score += 1;
+                this.fallingObjects.splice(i,1);
+            }
+        }
 
         // TODO: Check if catcher touches an obstacle.
         // If yes, lose a life and remove that obstacle.
+        for(let i =0; i<this.obstacles.length;i++){
+            let obj = this.obstacles[i];
+            if(this.catcher.isTouching(obj)){
+                this.lives -= 1;
+                this.obstacles.splice(i,1);
+            }
+        }
 
         // TODO: Remove items that leave the screen.
         // If a falling object reaches the bottom, lose a life.
-
+        for(let i=0;i<this.fallingObjects.length;i++){
+            let obj = this.fallingObjects[i];
+            if(obj.isOffScreen(this.height)){
+                this.lives -= 1;
+                this.fallingObjects.splice(i,1);
+            }
+        }
         // TODO: If lives is 0, set gameOver and show restart UI.
+        if(this.lives === 0){
+            this.gameOver = true;
+            this.showGameOver();
+        }
     }
 
     spawnItems(secondsPassed) {
@@ -132,13 +165,19 @@ class Game {
             return;
         }
 
-        this.spawnTimer = 0;
+        this.spawnTimer = 0; 
 
         // TODO: Randomly create either a FallingObject or an Obstacle.
         // Helpful values:
         // let x = Math.random() * (this.width - 40);
         // let shouldSpawnObstacle = Math.random() < 0.3;
-        //
+        let x = Math.random() * (this.width - 40);
+        let shouldSpawnObstacle = Math.random() < 0.3;
+        if(shouldSpawnObstacle){
+            this.obstacles.push(new Obstacle(this.context, x, -36, 44, 28, OBSTACLE_SPEED));
+        }else {
+            this.fallingObjects.push(new FallingObject(this.context, x, -32, 32, FALL_SPEED));
+        }//
         // Falling object example:
         // this.fallingObjects.push(new FallingObject(this.context, x, -32, 32, FALL_SPEED));
         //

@@ -9,6 +9,7 @@ class Obstacle extends GameObject {
     update(secondsPassed) {
         // TODO: Move the obstacle downward.
         // Hint: call super.update(secondsPassed).
+        super.update(secondsPassed);
     }
 
     draw() {
@@ -23,6 +24,10 @@ class Obstacle extends GameObject {
 
     isOffScreen(boardHeight) {
         // TODO: Return true when the obstacle is below the canvas.
+        if(this.y +this.height > boardHeight){
+            return true;
+        }else{
         return false;
+        }
     }
 }
